@@ -3,6 +3,8 @@ import {
   BookOpen,
   Calendar,
   FolderKanban,
+  Maximize2,
+  Minimize2,
   Palette,
   Settings as SettingsIcon,
   X,
@@ -33,7 +35,25 @@ export function App() {
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const hydratedFromServerRef = useRef(false);
+  const fullscreenSupported =
+    typeof document !== 'undefined' && Boolean(document.fullscreenEnabled);
+
+  useEffect(() => {
+    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  const toggleFullscreen = useCallback(() => {
+    if (!document.fullscreenEnabled) return;
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    } else {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  }, []);
 
   // Load persisted data from Node.js server (data/amiami-data.json) if available
   useEffect(() => {
@@ -241,6 +261,9 @@ export function App() {
             onToggleComplete={handleToggleComplete}
             onDeleteProject={handleDeleteProject}
             onOpenCalendar={() => setScreen('calendar')}
+            fullscreenSupported={fullscreenSupported}
+            isFullscreen={isFullscreen}
+            onToggleFullscreen={toggleFullscreen}
           />
         )}
 
@@ -252,6 +275,9 @@ export function App() {
             onBack={() => setScreen('projects')}
             onUpdateProject={handleUpdateProject}
             onNotify={notify}
+            fullscreenSupported={fullscreenSupported}
+            isFullscreen={isFullscreen}
+            onToggleFullscreen={toggleFullscreen}
           />
         )}
 
@@ -341,6 +367,18 @@ export function App() {
               </button>
 
               <div style={{ marginTop: 'auto', paddingTop: 12, borderTop: '1px dashed var(--border-color)' }}>
+                {fullscreenSupported && (
+                  <button
+                    className="drawer-nav-item"
+                    onClick={() => {
+                      toggleFullscreen();
+                      setDrawerOpen(false);
+                    }}
+                  >
+                    {isFullscreen ? <Minimize2 size={19} /> : <Maximize2 size={19} />}
+                    {isFullscreen ? '全画面表示を終了' : 'ブラウザ全画面表示'}
+                  </button>
+                )}
                 <button
                   className={`drawer-nav-item ${screen === 'settings' ? 'active' : ''}`}
                   onClick={() => navigate('settings')}

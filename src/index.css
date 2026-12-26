@@ -127,19 +127,18 @@ button {
   touch-action: manipulation;
 }
 
-/* Mobile-first App Shell */
+/* Full-viewport Mobile-First App Shell */
 .app-viewport {
   width: 100%;
   min-height: 100dvh;
   display: flex;
   justify-content: center;
   align-items: stretch;
-  background: var(--bg-outer);
+  background: var(--bg-canvas);
 }
 
 .app-shell {
   width: 100%;
-  max-width: 430px;
   height: 100dvh;
   background: var(--bg-canvas);
   display: flex;
@@ -148,16 +147,32 @@ button {
   overflow: hidden;
 }
 
-@media (min-width: 480px) {
-  .app-viewport {
-    padding: 16px 0;
-    align-items: center;
+@media (min-width: 768px) {
+  .top-bar {
+    padding-left: 24px;
+    padding-right: 24px;
   }
-  .app-shell {
-    height: min(880px, calc(100dvh - 32px));
-    border-radius: 32px;
-    border: 1px solid var(--border-strong);
-    box-shadow: 0 20px 50px rgba(45, 41, 38, 0.14);
+  .screen-scroll {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .counter-top-meta,
+  .part-tabs-scroll,
+  .counter-middle-scroll,
+  .counter-dock {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .weekly-banner {
+    margin-left: 24px;
+    margin-right: 24px;
+    width: calc(100% - 48px);
+  }
+  .two-col-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+  .split-pattern-frame {
+    height: min(36vh, 320px);
   }
 }
 

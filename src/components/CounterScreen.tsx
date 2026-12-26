@@ -5,6 +5,8 @@ import {
   Check,
   ExternalLink,
   Lock,
+  Maximize2,
+  Minimize2,
   Minus,
   Pause,
   Pencil,
@@ -43,6 +45,9 @@ interface CounterScreenProps {
   onBack: () => void;
   onUpdateProject: (updated: Project, rowDeltaForLog?: { partName: string; partColor: PastelColor; delta: number }) => void;
   onNotify: (msg: string) => void;
+  fullscreenSupported?: boolean;
+  isFullscreen?: boolean;
+  onToggleFullscreen?: () => void;
 }
 
 const REMINDER_PRESETS: { type: ReminderPresetType; label: string }[] = [
@@ -64,6 +69,9 @@ export const CounterScreen: React.FC<CounterScreenProps> = ({
   onBack,
   onUpdateProject,
   onNotify,
+  fullscreenSupported,
+  isFullscreen,
+  onToggleFullscreen,
 }) => {
   const [mode, setMode] = useState<'row' | 'stitch'>('row');
   const [step, setStep] = useState<number>(1);
@@ -318,6 +326,16 @@ export const CounterScreen: React.FC<CounterScreenProps> = ({
           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{project.name}</span>
         </div>
         <div style={{ display: 'flex', gap: 4 }}>
+          {fullscreenSupported && onToggleFullscreen && (
+            <button
+              className="icon-btn"
+              onClick={onToggleFullscreen}
+              aria-label={isFullscreen ? '全画面を終了' : '全画面表示'}
+              title={isFullscreen ? '全画面を終了' : '全画面表示'}
+            >
+              {isFullscreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
+            </button>
+          )}
           <button
             className={`icon-btn ${showPatternSplit ? 'active-toggle' : ''}`}
             onClick={() => setShowPatternSplit((v) => !v)}

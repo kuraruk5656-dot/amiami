@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import {
   CheckCircle2,
   Circle,
+  Maximize2,
   Menu,
+  Minimize2,
   Plus,
   Sparkles,
   Trash2,
@@ -28,6 +30,9 @@ interface ProjectsScreenProps {
   onToggleComplete: (projectId: string) => void;
   onDeleteProject: (projectId: string) => void;
   onOpenCalendar: () => void;
+  fullscreenSupported?: boolean;
+  isFullscreen?: boolean;
+  onToggleFullscreen?: () => void;
 }
 
 const ICON_OPTIONS: { type: ProjectIconType; label: string }[] = [
@@ -63,6 +68,9 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
   onToggleComplete,
   onDeleteProject,
   onOpenCalendar,
+  fullscreenSupported,
+  isFullscreen,
+  onToggleFullscreen,
 }) => {
   const [tab, setTab] = useState<'in_progress' | 'completed'>('in_progress');
   const [showCreate, setShowCreate] = useState(false);
@@ -149,13 +157,25 @@ export const ProjectsScreen: React.FC<ProjectsScreenProps> = ({
           <Menu size={22} />
         </button>
         <div className="top-bar-title">プロジェクト一覧</div>
-        <button
-          className="icon-btn primary-circle"
-          onClick={() => setShowCreate(true)}
-          aria-label="新しいプロジェクトを作成"
-        >
-          <Plus size={20} />
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          {fullscreenSupported && onToggleFullscreen && (
+            <button
+              className="icon-btn subtle-circle"
+              onClick={onToggleFullscreen}
+              aria-label={isFullscreen ? '全画面を終了' : '全画面表示'}
+              title={isFullscreen ? '全画面を終了' : '全画面表示'}
+            >
+              {isFullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
+            </button>
+          )}
+          <button
+            className="icon-btn primary-circle"
+            onClick={() => setShowCreate(true)}
+            aria-label="新しいプロジェクトを作成"
+          >
+            <Plus size={20} />
+          </button>
+        </div>
       </header>
 
       <div className="underline-tabs">
